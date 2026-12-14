@@ -16,7 +16,8 @@
 const ACCOUNT_ID = '353bc0840f8f901e8c693d6e453d29db';
 const OWNER = 'fourkas@outlook.com';
 const FROM = { address: 'executive@atelierfourkas.com', name: 'Ιστοσελίδα · Φόρμα επικοινωνίας' };
-const ORIGINS = ['https://atelierfourkas.com', 'https://www.atelierfourkas.com', 'https://ictinusortho.com', 'https://www.ictinusortho.com'];
+const ORIGINS = ['https://atelierfourkas.com', 'https://www.atelierfourkas.com', 'https://ictinusortho.com', 'https://www.ictinusortho.com',
+  'https://drfourkas.com', 'https://www.drfourkas.com'];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clean = (v, max = 120) => String(v ?? '').replace(max > 200 ? /[\r\t]+/g : /[\r\n\t]+/g, ' ').trim().slice(0, max);
@@ -28,7 +29,7 @@ const recipients = (env) => [...new Set([OWNER, ...String(env.CONTACT_EMAILS || 
 function cors(request) {
   const o = request.headers.get('origin');
   const h = { 'content-type': 'application/json', 'cache-control': 'no-store', vary: 'origin' };
-  if (o && (ORIGINS.includes(o) || /^https:\/\/[a-z0-9-]+\.(atelierfourkas|ictinus)\.pages\.dev$/.test(o))) {
+  if (o && (ORIGINS.includes(o) || /^https:\/\/[a-z0-9-]+\.(atelierfourkas|ictinus|drfourkas)\.pages\.dev$/.test(o))) {
     h['access-control-allow-origin'] = o;
     h['access-control-allow-methods'] = 'GET, POST, OPTIONS';
     h['access-control-allow-headers'] = 'content-type';
@@ -43,6 +44,13 @@ const FORMS = {
     title: 'ATELIER · ΝΕΟ ΑΙΤΗΜΑ ΓΝΩΡΙΜΙΑΣ',
     fields: [['card', 'Κάρτα πρόσκλησης', 8], ['name', 'Ονοματεπώνυμο'], ['phone', 'Τηλέφωνο', 40], ['email', 'Email', 200],
       ['for', 'Η γνωριμία αφορά'], ['msg', 'Μήνυμα', 3000], ['lang', 'Γλώσσα σελίδας', 4]],
+    valid: (d) => d.name && d.phone,
+  },
+  drfourkas: {
+    subject: (d) => `Ραντεβού · ${d.practice || 'Ιατρείο'} · ${d.name}`,
+    title: 'DRFOURKAS.COM · ΑΙΤΗΜΑ ΕΠΙΚΟΙΝΩΝΙΑΣ',
+    fields: [['practice', 'Ιατρείο', 20], ['name', 'Ονοματεπώνυμο'], ['phone', 'Τηλέφωνο', 40], ['email', 'Email', 200],
+      ['for', 'Αφορά'], ['msg', 'Μήνυμα', 3000], ['lang', 'Γλώσσα σελίδας', 4]],
     valid: (d) => d.name && d.phone,
   },
   ictinus: {
