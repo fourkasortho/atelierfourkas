@@ -18,8 +18,9 @@ const ACCOUNT_ID = '353bc0840f8f901e8c693d6e453d29db';
 const SITE = 'https://atelierfourkas.com';
 const FROM = { address: 'executive@atelierfourkas.com', name: 'Atelier Ορθοδοντικής Φούρκα' };
 const OWNER = 'fourkas@outlook.com'; // Reply-To on the info email; also receives the approval email
-// Extra approval recipients: Pages variable APPROVER_EMAILS (comma-separated).
-const approvers = (env) => [OWNER, ...String(env.APPROVER_EMAILS || '').split(',').map((x) => x.trim()).filter(Boolean)];
+// Extra approval recipients: Pages variables APPROVER_EMAILS and CONTACT_EMAILS (comma-separated).
+// Also the CONTACT_EMAILS recipients of /api/contact, so both forms reach the same inboxes.
+const approvers = (env) => [...new Set([OWNER, ...`${env.APPROVER_EMAILS || ''},${env.CONTACT_EMAILS || ''}`.split(',').map((x) => x.trim()).filter(Boolean)])];
 const LINK_DAYS = 14;
 // Links issued before this moment are void (they could be reused before single-use existed).
 const NOT_BEFORE = Date.parse('2026-11-26T17:30:00Z');
