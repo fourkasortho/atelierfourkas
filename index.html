@@ -588,10 +588,18 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
     var say=function(k){done.textContent=msgs[lang][k];done.hidden=false};
     if(!ok)return say('err');
     if(!cw.hidden&&card.value.length!==4)return say('card');
-    if(!FORM_KEY)return say('fallback');
-    var fd=new FormData(form);fd.append('access_key',FORM_KEY);fd.append('subject',(cw.hidden?'Αίτημα γνωριμίας':'Κάρτα πρόσκλησης '+card.value)+' · Atelier');fd.append('from_name','Atelier website');
+    var g=function(id){var x=document.getElementById(id);return x?x.value:''};
+    var w3f=function(){
+      if(!FORM_KEY){say('fallback');return}
+      var fd=new FormData(form);fd.append('access_key',FORM_KEY);fd.append('subject',(cw.hidden?'Αίτημα γνωριμίας':'Κάρτα πρόσκλησης '+card.value)+' · Atelier');fd.append('from_name','Atelier website');
+      return fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){say(j&&j.success?'ok':'fail');if(j&&j.success)form.reset()});
+    };
+    var payload={site:'atelier',card:cw.hidden?'':card.value,name:g('r-name'),phone:g('r-phone'),email:g('r-email'),'for':g('r-for'),msg:g('r-msg'),lang:lang};
     btn.disabled=true;
-    fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){say(j&&j.success?'ok':'fail');if(j&&j.success)form.reset()})
+    // Own Cloudflare endpoint first; Web3Forms only if it fails.
+    fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+      .then(function(j){if(j&&j.ok){say('ok');form.reset();return}return w3f()})
       .catch(function(){say('fail')}).then(function(){btn.disabled=false});
   });
 
