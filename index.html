@@ -392,11 +392,11 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
   </div>
   <div>
     <div class="doors" role="group" aria-label="Τρόπος">
-      <button class="door" id="door-card" aria-pressed="true"><b data-en="I hold an invitation card">Έχω κάρτα πρόσκλησης</b><span data-en="Introduction within 7 days, outside the waiting list.">Γνωριμία εντός 7 ημερών, εκτός λίστας αναμονής.</span></button>
-      <button class="door" id="door-req" aria-pressed="false"><b data-en="I would like to request a meeting">Θα ήθελα να ζητήσω γνωριμία</b><span data-en="If this month's five places are taken, you join the waiting list.">Αν οι πέντε θέσεις του μήνα έχουν δοθεί, μπαίνετε στη λίστα αναμονής.</span></button>
+      <button class="door" id="door-req" aria-pressed="true"><b data-en="I would like to request a meeting">Θα ήθελα να ζητήσω γνωριμία</b><span data-en="If this month's five places are taken, you join the waiting list.">Αν οι πέντε θέσεις του μήνα έχουν δοθεί, μπαίνετε στη λίστα αναμονής.</span></button>
+      <button class="door" id="door-card" aria-pressed="false"><b data-en="I hold an invitation card">Έχω κάρτα πρόσκλησης</b><span data-en="Introduction within 7 days, outside the waiting list.">Γνωριμία εντός 7 ημερών, εκτός λίστας αναμονής.</span></button>
     </div>
     <form id="req-form" novalidate>
-      <div class="f full cardno" id="cardno-wrap"><label for="r-card" data-en="Card number">Αριθμός κάρτας</label><input id="r-card" name="card" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off"></div>
+      <div class="f full cardno" id="cardno-wrap" hidden><label for="r-card" data-en="Card number">Αριθμός κάρτας</label><input id="r-card" name="card" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off"></div>
       <div class="f"><label for="r-name" data-en="Full name">Ονοματεπώνυμο</label><input id="r-name" name="name" autocomplete="name" required></div>
       <div class="f"><label for="r-phone" data-en="Phone">Τηλέφωνο</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" required></div>
       <div class="f"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email"></div>
@@ -415,7 +415,7 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
   <div class="grid">
     <svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#seal"/></svg>
     <div><h4 data-en="Atelier · Kifisia">Atelier · Κηφισιά</h4><span data-en="6 Kyriazi St, 145 62 Kifisia">Κυριαζή 6, 145 62 Κηφισιά</span></div>
-    <div><h4 data-en="Contact">Επικοινωνία</h4>210 623 3398<br>fourkas@outlook.com</div>
+    <div><h4 data-en="Contact">Επικοινωνία</h4><a href="tel:+302106233398">210 623 3398</a><br><a href="mailto:fourkas@outlook.com">fourkas@outlook.com</a></div>
     <div><h4 data-en="Visits">Επισκέψεις</h4><span data-en="By appointment only">Μόνο κατόπιν ραντεβού</span></div>
   </div>
   <div class="legal">
